@@ -1,0 +1,15 @@
+<svg width="112" height="112" xmlns="http://www.w3.org/2000/svg">
+  <!-- Белый фон с легкой тенью -->
+  <rect width="112" height="112" fill="#ffffff" rx="8"/>
+  
+  <!-- Синий градиент для буквы Т -->
+  <defs>
+    <linearGradient id="blueGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1d4ed8;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Буква Т с градиентом -->
+  <text x="56" y="85" font-family="Arial, Helvetica, sans-serif" font-size="80" font-weight="bold" fill="url(#blueGradient)" text-anchor="middle">Т</text>
+</svg>

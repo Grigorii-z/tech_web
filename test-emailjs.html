@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Тест EmailJS</title>
+</head>
+<body>
+    <h1>Тест отправки email через EmailJS</h1>
+    <button onclick="testEmail()">Отправить тестовое письмо</button>
+    <div id="result"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        // Инициализация EmailJS
+        emailjs.init('NlPgKWl8EbJd4bA5L');
+
+        function testEmail() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Отправляем...';
+
+            const templateParams = {
+                vacancy: 'Тестовая вакансия',
+                lastname: 'Тестов',
+                firstname: 'Тест',
+                phone: '+7 999 123-45-67',
+                email: 'test@example.com',
+                message: 'Это тестовое сообщение',
+                date: new Date().toLocaleString('ru-RU')
+            };
+
+            console.log('Отправляем тестовые данные:', templateParams);
+
+            emailjs.send('service_4hvcdvc', 'template_gicp3ao', templateParams, 'NlPgKWl8EbJd4bA5L')
+            .then((response) => {
+                console.log('Тест успешен:', response);
+                resultDiv.innerHTML = '✅ Email отправлен успешно! Проверьте почту gribzorin@gmail.com';
+            })
+            .catch((error) => {
+                console.error('Ошибка теста:', error);
+                resultDiv.innerHTML = '❌ Ошибка: ' + (error.text || error.message);
+            });
+        }
+    </script>
+</body>
+</html>

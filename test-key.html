@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Тест Public Key</title>
+</head>
+<body>
+    <h1>Тест Public Key EmailJS</h1>
+    <button onclick="testKey()">Проверить ключ</button>
+    <div id="result"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        function testKey() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Проверяем ключ...';
+
+            console.log('Инициализируем с ключом: NlPgKWl8EbJd4bA5L');
+            
+            try {
+                emailjs.init('NlPgKWl8EbJd4bA5L');
+                console.log('Ключ инициализирован успешно');
+                
+                // Простой тест отправки
+                emailjs.send('service_4hvcdvc', 'template_gicp3ao', {
+                    vacancy: 'Тест',
+                    lastname: 'Тест',
+                    firstname: 'Тест',
+                    phone: '123',
+                    email: 'test@test.com',
+                    message: 'Тест',
+                    date: new Date().toLocaleString('ru-RU')
+                }, 'NlPgKWl8EbJd4bA5L')
+                .then((response) => {
+                    console.log('Успех:', response);
+                    resultDiv.innerHTML = '✅ Ключ работает! Email отправлен.';
+                })
+                .catch((error) => {
+                    console.error('Ошибка:', error);
+                    resultDiv.innerHTML = '❌ Ошибка: ' + (error.text || error.message);
+                });
+            } catch (error) {
+                console.error('Ошибка инициализации:', error);
+                resultDiv.innerHTML = '❌ Ошибка инициализации: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,17 @@
+User-agent: *
+# Разрешаем всё индексировать
+Allow: /
+
+# Запрещаем служебные папки (если есть, иначе можно удалить)
+Disallow: /cgi-bin/
+Disallow: /tmp/
+Disallow: /admin/
+Disallow: /private/
+
+# Указываем карту сайта
+Sitemap: https://tech-service-spb.ru/sitemap.xml
+
+# Указываем хост для Яндекса
+Host: tech-service-spb.ru
+
+
